@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torn Item Seller</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext x=%2250%22 y=%2282%22 font-size=%2290%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%2322c55e%22 font-family=%22Arial%22%3E$%3C/text%3E%3C/svg%3E">
+
+<style>
+:root{--bg:#0f1115;--card:#1a1e25;--card2:#232934;--text:#f2f4f7;--muted:#aab3bf;--border:#4f5a6b;--green:#3ddc84;--red:#ff6b6b;--redbg:#3a1719;--amber:#ffc845;--amberbg:#3a2e0f;--blue:#5aaeff;--primary:#3ddc84;--primaryText:#062012;--inputbg:#0c0e12;--btnborder:#4a5463;--btnborderhover:#6b7787;--dangerborder:#7a3434;--dangertext:#ffb3b3;--thbg:#262c36;--rowodd:#14181d;--roweven:#353d49;--rowhover:#425267;--link:#8cc8ff;--gridborder:#3a4250;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif}
+a{color:var(--link)}.wrap{max-width:1250px;margin:0 auto;padding:14px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}h1{font-size:20px;margin:0 auto 0 0}
+button,.btn{background:var(--card2);color:var(--text);border:1px solid var(--btnborder);border-radius:7px;padding:6px 11px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--btnborderhover)}button.primary{background:var(--primary);color:var(--primaryText);border-color:var(--primary);font-weight:600}
+button.danger{border-color:var(--dangerborder);color:var(--dangertext)}button:disabled{opacity:.5;cursor:default}
+button.sm{padding:2px 8px;font-size:12px}
+input,select{background:var(--inputbg);color:var(--text);border:1px solid var(--btnborder);border-radius:6px;padding:6px 8px;font:inherit}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px}
+.muted{color:var(--muted)}.err{background:var(--redbg);border:1px solid var(--dangerborder);color:var(--dangertext);padding:8px 10px;border-radius:8px;margin-bottom:10px;display:none}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.prog{height:6px;background:var(--card2);border-radius:4px;overflow:hidden;width:180px;display:inline-block;vertical-align:middle}.prog>i{display:block;height:100%;background:var(--green);width:0}
+table{width:100%;border-collapse:collapse;border:1px solid var(--gridborder)}th,td{padding:5px 8px;border-bottom:1px solid var(--gridborder);text-align:left;white-space:nowrap}
+th{background:var(--thbg);cursor:pointer;user-select:none;position:sticky;top:0}th.nosort{cursor:default}
+tbody tr.odd{background:var(--rowodd)}tbody tr.even{background:var(--roweven)}tbody tr:not(.subrow):hover{background:var(--rowhover)}
+tr.expandable{cursor:pointer}tr.expandable td a,tr.expandable td button{cursor:pointer}.chev{display:inline-block;width:14px;color:var(--blue);font-weight:700}
+tbody tr.subrow>td{background:#0c0e12;padding:6px 8px 8px 34px;white-space:normal;cursor:default}
+table.subtbl{width:auto;min-width:560px;border:1px solid var(--border);border-left:3px solid var(--blue);font-size:13px}
+table.subtbl th{position:static;cursor:default;background:#1d232c;font-size:12px;color:var(--muted);padding:3px 8px}
+table.subtbl td{padding:3px 8px}table.subtbl tbody tr.odd{background:#14181d}table.subtbl tbody tr.even{background:#1c2129}table.subtbl tbody tr:hover{background:#232b36}
+.rar{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:2px 7px;border-radius:9px;border:1px solid}
+.rar-yellow{color:#ffe066;border-color:#b89a1e;background:#3a330f}.rar-orange{color:#ffb266;border-color:#b86a1e;background:#3a240f}.rar-red{color:#ff8a8a;border-color:#b83a3a;background:#3a1719}
+.bonus{display:inline-block;margin:1px 4px 1px 0;padding:1px 6px;border-radius:4px;background:#26303d;border:1px solid #3a4a5e;cursor:help}.bonus b{color:var(--amber)}
+td.num,th.num{text-align:right}td img{width:38px;height:19px;object-fit:contain;vertical-align:middle}
+.hidden-row{opacity:.5}.age{font-size:11px;color:var(--muted)}.warn{color:var(--amber);font-weight:600}.good{color:var(--green)}
+#drawer{display:none}#drawer.open{display:block}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.keybox{max-width:640px;margin:40px auto}
+tbody tr.shoprow td{box-shadow:inset 0 0 0 999px rgba(61,220,132,.07)}td.shopwin{color:var(--green);font-weight:700;box-shadow:inset 0 0 0 999px rgba(61,220,132,.16)!important}
+.shoplink{color:inherit;text-decoration:none}.shoplink:hover{text-decoration:underline}
+.shopbadge{display:inline-block;font-size:10px;font-weight:800;line-height:1;padding:2px 5px;border-radius:4px;background:var(--green);color:#062012;vertical-align:1px}.keybox p{margin:8px 0}
+</style></head><body><div class="wrap">
+<header><h1>Torn Item Seller</h1>
+<a class="btn" href="https://www.torn.com/page.php?sid=ItemMarket#/addListing" target="_blank" rel="noopener">Add listing</a>
+<a class="btn" href="https://www.torn.com/bazaar.php#/add" target="_blank" rel="noopener">Bazaar add</a>
+<button id="settingsBtn">Settings</button></header>
+<div id="err" class="err"></div>
+
+<div id="keyPrompt" class="card keybox" style="display:none">
+<h2 style="margin-top:0">Enter your Torn API key</h2>
+<p>Use a <b>Limited Access</b> key. Make one in Torn under Settings → API Keys. It's read-only: it can see your profile, inventory, item market listings and other personal info, but it <b>can't</b> move items, money, or do anything in-game.</p>
+<p>Your key stays <b>only in this browser</b> (localStorage). It is sent only to api.torn.com, never anywhere else.</p>
+<div class="row"><input id="keyInput" size="24" placeholder="16-character key" autocomplete="off"><button class="primary" id="keySave">Save key</button></div>
+</div>
+
+<div id="drawer" class="card">
+<h3 style="margin-top:0">Settings</h3>
+<div class="row">API key: <span id="keyMasked" class="muted"></span><input id="keyInput2" size="20" placeholder="new key" autocomplete="off"><button id="keySave2">Change key</button><button class="danger" id="keyDelete">Delete key</button></div>
+<div class="row"><label>Undercut by $<input id="undercut" type="number" min="0" style="width:90px"></label><span class="muted">The Copy button copies the lowest listing minus this amount.</span></div>
+<div class="row"><label>Price cache (minutes) <input id="cacheMin" type="number" min="0" style="width:70px"></label><span class="muted">Prices newer than this are not re-fetched by Refresh all.</span></div>
+<div class="row"><button id="refreshCatBtn">Refresh item catalog</button><span id="catStatus" class="muted"></span></div>
+<div class="row"><button class="danger" id="wipeBtn">Erase everything</button><span class="muted">Removes the key, cached prices and settings from this browser.</span></div>
+<p class="muted" style="margin-bottom:0">Torn Item Seller v0.1.4, made by <a href="https://www.torn.com/profiles.php?XID=62912" target="_blank" rel="noopener">Everwood [62912]</a></p>
+</div>
+
+<div id="main" style="display:none">
+<div class="toolbar">
+<button class="primary" id="loadInv">Reload inventory</button>
+<button id="refreshAll">Refresh all prices</button><button id="stopBtn" disabled>Stop</button>
+<span class="prog"><i id="progBar"></i></span><span id="progText" class="muted"></span>
+</div>
+<div class="toolbar">
+<input id="search" placeholder="Search name">
+<select id="catFilter"><option value="">All categories</option></select>
+<label><input type="checkbox" id="showHidden"> Show hidden (equipped / faction / untradable)</label>
+<span id="summary" style="margin-left:auto;font-weight:600"></span>
+</div>
+<table><thead><tr>
+<th class="nosort"></th><th data-k="name">Name</th><th data-k="type">Category</th><th data-k="amount" class="num">Qty</th>
+<th data-k="mv" class="num">Torn value</th><th data-k="shop" class="num" title="What a Torn City shop pays you for one (from Torn's shop list). Green with a Shop badge means the shop pays at least as much as the Item Market after its 5% fee.">Shop sell</th><th data-k="low" class="num">Lowest market</th><th data-k="count" class="num">Listings</th>
+<th data-k="total" class="num">Total value</th><th data-k="age">Price age</th><th class="nosort">Actions</th>
+</tr></thead><tbody id="tbody"></tbody></table>
+<p id="empty" class="muted" style="display:none">No items to show.</p>
+
+<div class="card" style="margin-top:14px">
+<div class="row" style="margin-top:0"><h3 style="margin:0">My item market listings</h3><button id="loadListings" class="sm">Load listings</button></div>
+<table><thead><tr><th class="nosort">Item</th><th class="nosort num">Qty</th><th class="nosort num">My price</th><th class="nosort num">Lowest now</th><th class="nosort">Status</th></tr></thead><tbody id="ltbody"></tbody></table>
+</div>
+</div>
+</div>
+<script>
+'use strict';
+const API='https://api.torn.com/v2';
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('tis_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>localStorage.setItem('tis_'+k,JSON.stringify(v)),del:k=>localStorage.removeItem('tis_'+k)};
+const DEF={undercut:1,cacheMin:10};
+let settings=Object.assign({},DEF,LS.get('settings',{}));
+let apiKey=LS.get('apiKey','');
+let items=LS.get('inv',[]);           // inventory rows
+let catalog=LS.get('items',null);     // {ts, map:{id:{...}}}
+let prices=LS.get('prices',{});       // id -> {low,count,avg,ts}
+let sort=LS.get('sort',{k:'total',dir:-1});
+let listings=[];
+let itemDetails=LS.get('itemdetails',{});   // uid -> {stats,bonuses,rarity,type,ts} from /torn/{uid}/itemdetails
+const expanded=new Set();             // row keys whose stat submenu is open
+const detailErr={};                   // uid -> error text
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null||isNaN(n)?'—':'$'+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showErr(m){const e=$('err');if(!m){e.style.display='none';return}e.textContent=m;e.style.display='block'}
+function ageText(ts){if(!ts)return'—';const s=Math.floor(Date.now()/1000-ts);if(s<60)return s+'s ago';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'}
+
+class ApiError extends Error{constructor(m,code){super(m);this.code=code}}
+async function api(path,params={}){
+  if(!apiKey)throw new ApiError('No API key set.',0);
+  const u=new URL(API+path);for(const[k,v]of Object.entries(params))u.searchParams.set(k,v);
+  u.searchParams.set('comment','TornItemSeller');u.searchParams.set('key',apiKey);
+  let r;try{r=await fetch(u.toString())}catch(e){throw new ApiError('Network error: '+e.message,-1)}
+  let j;try{j=await r.json()}catch(e){throw new ApiError('Bad response from Torn (HTTP '+r.status+').',-1)}
+  if(j&&j.error){const c=j.error.code;const m='Torn API error '+c+': '+j.error.error;
+    if(c===2||c===13||c===10||c===18){showErr(m+' — your key looks invalid or paused. Change it in Settings.')}
+    throw new ApiError(m,c)}
+  return j;
+}
+
+// ---------- key ----------
+function updateKeyUI(){
+  const has=!!apiKey;$('keyPrompt').style.display=has?'none':'block';$('main').style.display=has?'block':'none';
+  $('keyMasked').textContent=has?apiKey.slice(0,4)+'••••••••'+apiKey.slice(-2):'(none)';
+}
+function saveKey(v){v=(v||'').trim();if(!/^[A-Za-z0-9]{16}$/.test(v)){showErr('An API key is 16 letters/numbers.');return false}
+  apiKey=v;LS.set('apiKey',v);showErr('');updateKeyUI();loadInventory();return true}
+$('keySave').onclick=()=>saveKey($('keyInput').value);
+$('keySave2').onclick=()=>{if(saveKey($('keyInput2').value))$('keyInput2').value=''};
+$('keyDelete').onclick=()=>{if(!confirm('Delete the saved API key from this browser?'))return;apiKey='';LS.del('apiKey');updateKeyUI()};
+$('wipeBtn').onclick=()=>{if(!confirm('Erase the key, cached prices, inventory and settings from this browser?'))return;
+  Object.keys(localStorage).filter(k=>k.startsWith('tis_')).forEach(k=>localStorage.removeItem(k));
+  Storage.prototype.setItem=function(){};location.reload()};
+$('settingsBtn').onclick=()=>$('drawer').classList.toggle('open');
+// Close settings when clicking anywhere outside it (the Settings button keeps its own toggle).
+document.addEventListener('click',e=>{const d=$('drawer');if(!d.classList.contains('open'))return;
+  if(d.contains(e.target)||$('settingsBtn').contains(e.target))return;d.classList.remove('open')});
+$('undercut').value=settings.undercut;$('cacheMin').value=settings.cacheMin;
+$('undercut').onchange=e=>{settings.undercut=Math.max(0,+e.target.value||0);LS.set('settings',settings);render()};
+$('cacheMin').onchange=e=>{settings.cacheMin=Math.max(0,+e.target.value||0);LS.set('settings',settings)};
+
+// ---------- data ----------
+function updateCatStatus(){
+  const el=$('catStatus');if(!el)return;
+  if(!catalog||!catalog.map){el.textContent='Catalog not loaded yet.';return}
+  const vals=Object.values(catalog.map),withShop=vals.filter(x=>x.sell!=null).length,named=vals.filter(x=>x.shopName).length;
+  el.textContent='Catalog v'+(catalog.v||'?')+' · '+vals.length+' items · '+withShop+' with Torn shop price ('+named+' named)'+(catalog.sampleKeys?' · keys: '+catalog.sampleKeys:'');
+}
+async function loadCatalog(force){
+  if(!force&&catalog&&catalog.v===4&&Date.now()-catalog.ts<86400000){updateCatStatus();return}   // v4 = shop price from value.shops; older caches are refreshed
+  const prevProg=$('progText').textContent;$('progText').textContent='Refreshing item catalog…';
+  try{
+    let j;try{j=await api('/torn/items')}catch(e){if(e.code!==21)throw e;await sleep(650);j=await api('/torn/items',{cat:'All'})}
+    const map={};let sampleKeys='';
+    for(const it of j.items||[]){map[it.id]={name:it.name,type:it.type,img:it.image,tradable:it.is_tradable,mv:it.value&&it.value.market_price};
+      const ss=shopSell(it.value);map[it.id].sell=ss.sell;map[it.id].shopName=ss.shopName;
+      if(!sampleKeys&&ss.sell!=null&&!ss.shopName&&it.value&&Array.isArray(it.value.shops)&&it.value.shops[0])sampleKeys=Object.keys(it.value.shops[0]).join(',')}
+    catalog={ts:Date.now(),v:4,map,sampleKeys};LS.set('items',catalog);updateCatStatus();
+  }finally{if($('progText').textContent==='Refreshing item catalog…')$('progText').textContent=prevProg}
+}
+// Shop sell price from value.shops (the old value.sell_price is deprecated, removed 1 Jan 2027, and lists prices for
+// items no shop buys). Only Torn City shops that pay more than 0 count; the best-paying one wins. No fallback.
+function pickShopName(s){
+  if(!s)return'';
+  if(typeof s.shop==='string')return s.shop;
+  if(s.shop&&typeof s.shop==='object'&&s.shop.name)return String(s.shop.name);
+  if(typeof s.name==='string')return s.name;
+  if(typeof s.shop_name==='string')return s.shop_name;
+  if(typeof s.vendor==='string')return s.vendor;
+  if(s.vendor&&typeof s.vendor==='object'&&s.vendor.name)return String(s.vendor.name);
+  return '';
+}
+function shopSell(v){const none={sell:null,shopName:null};if(!v||!Array.isArray(v.shops))return none;let best=none;
+  for(const s of v.shops){if(!s||String(s.country||'').toLowerCase()!=='torn')continue;const p=Number(s.sell_price);
+    if(!(p>0))continue;if(best.sell==null||p>best.sell)best={sell:p,shopName:pickShopName(s)}}
+  return best}
+async function loadInventory(){
+  showErr('');$('loadInv').disabled=true;$('progText').textContent='Loading inventory…';
+  try{
+    await loadCatalog();
+    const out=[];
+    async function pages(extra){let offset=0,total=Infinity,n=0;
+      while(offset<total){const j=await api('/user/inventory',Object.assign({limit:250,offset},extra));
+        const got=(j.inventory&&j.inventory.items)||[];out.push(...got.map(x=>Object.assign({_cat:extra.cat},x)));n+=got.length;
+        total=(j._metadata&&j._metadata.total!=null)?j._metadata.total:n;
+        if(got.length<250)break;offset+=got.length;if(offset<total)await sleep(650)}}
+    // Torn answers error 21 "Incorrect category" when cat is missing, so ask per category.
+    for(let i=0;i<INV_CATS.length;i++){const c=INV_CATS[i];
+      $('progText').textContent='Loading inventory… '+c+' ('+(i+1)+'/'+INV_CATS.length+')';
+      try{await pages({cat:c})}catch(e){if(e.code!==21)throw e}
+      await sleep(650)}
+    items=mergeInv(out);LS.set('inv',items);LS.set('invTs',Date.now());
+    $('progText').textContent='Inventory loaded ('+items.length+' rows).';buildCats();render();
+  }catch(e){showErr(e.message);$('progText').textContent=''}
+  finally{$('loadInv').disabled=false}
+}
+// Merge stacks by id+equipped+faction. Weapons/armor (Primary, Secondary, Melee, Defensive) also keep each
+// individual piece (uid) in an instances array so its stats can be shown in a submenu.
+const STAT_CATS=['Primary','Secondary','Melee','Defensive'];
+function mergeInv(out){const m={};for(const it of out){const key=it.id+'|'+(it.equipped?1:0)+'|'+(it.faction_owned?1:0);
+    if(!m[key])m[key]={id:it.id,name:it.name,amount:0,equipped:!!it.equipped,faction:!!it.faction_owned};
+    const r=m[key];r.amount+=it.amount||1;if(it._cat&&!r.cat)r.cat=it._cat;
+    if(STAT_CATS.includes(it._cat)){(r.instances||(r.instances=[])).push({uid:it.uid==null?null:it.uid})}}
+  return Object.values(m)}
+const rowKey=r=>r.id+'|'+(r.equipped?1:0)+'|'+(r.faction?1:0);
+function isStatRow(r){if(r.cat)return STAT_CATS.includes(r.cat);if(Array.isArray(r.instances))return true;
+  const t=info(r.id).type;return t==='Weapon'||t==='Armor'}
+// Old saved inventory (v0.1.2 or earlier) has no instances: reload just the 4 weapon/armor categories and swap those rows.
+let statRefresh=null;
+function refreshStatCats(){if(statRefresh)return statRefresh;
+  statRefresh=(async()=>{const prev=$('progText').textContent;$('progText').textContent='Loading weapon and armor pieces…';
+    try{const out=[];
+      for(let i=0;i<STAT_CATS.length;i++){const c=STAT_CATS[i];let offset=0;
+        for(let p=0;p<20;p++){const j=await api('/user/inventory',{cat:c,limit:250,offset});
+          const got=(j.inventory&&j.inventory.items)||[];out.push(...got.map(x=>Object.assign({_cat:c},x)));
+          const total=(j._metadata&&j._metadata.total!=null)?j._metadata.total:Infinity;
+          offset+=got.length;if(got.length<250||offset>=total)break;await sleep(650)}
+        if(i<STAT_CATS.length-1)await sleep(650)}
+      const fresh=mergeInv(out);
+      items=items.filter(r=>!isStatRow(r)).concat(fresh);LS.set('inv',items);buildCats();render();
+      $('progText').textContent=prev;
+    }catch(e){showErr(e.message);$('progText').textContent=prev}
+    finally{statRefresh=null}})();
+  return statRefresh}
+const INV_CATS=['Alcohol','Artifact','Book','Booster','Candy','Car','Clothing','Collectible','Defensive','Drug','Energy Drink','Enhancer','Flower','Jewelry','Material','Medical','Melee','Other','Plushie','Primary','Secondary','Special','Supply Pack','Temporary','Tool'];
+function info(id){return(catalog&&catalog.map[id])||{}}
+function isHidden(r){const i=info(r.id);return r.equipped||r.faction||i.tradable===false}
+
+// ---------- price queue ----------
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let queue=[],running=false,stopFlag=false,qDone=0,qTotal=0,lastCall=0;
+function enqueue(ids,force){for(const id of ids){if(queue.includes(id))continue;
+  const p=prices[id];if(!force&&p&&(Date.now()/1000-p.ts)<settings.cacheMin*60)continue;queue.push(id);qTotal++}
+  if(!running)pump();updProg()}
+function updProg(){$('progBar').style.width=(qTotal?qDone/qTotal*100:0)+'%';
+  $('progText').textContent=running?('Pricing '+qDone+'/'+qTotal):(qTotal?'Prices done ('+qDone+'/'+qTotal+')':'')}
+async function pump(){running=true;stopFlag=false;$('stopBtn').disabled=false;
+  while(queue.length&&!stopFlag){const id=queue.shift();
+    const wait=650-(Date.now()-lastCall);if(wait>0)await sleep(wait);lastCall=Date.now();
+    try{const j=await api('/market/'+id+'/itemmarket',{limit:20});const im=j.itemmarket||{};const ls=im.listings||[];
+      const low=ls.length?Math.min(...ls.map(l=>l.price)):null;
+      prices[id]={low,count:(j._metadata&&j._metadata.total)||ls.length,avg:im.item&&im.item.average_price,ts:Math.floor(Date.now()/1000)};
+      LS.set('prices',prices)}
+    catch(e){showErr(e.message);if([2,5,8,9,10,13,18].includes(e.code))stopFlag=true}
+    qDone++;updProg();render()}
+  if(stopFlag){qTotal-=queue.length;queue=[]}
+  running=false;$('stopBtn').disabled=true;updProg();if(!queue.length){setTimeout(()=>{if(!running){qDone=qTotal=0;updProg()}},4000)}}
+$('stopBtn').onclick=()=>{stopFlag=true};
+$('refreshAll').onclick=()=>enqueue(visibleRows().map(r=>r.id),false);
+$('loadInv').onclick=loadInventory;
+
+// ---------- where to sell to an NPC shop ----------
+// Torn City shop name (value.shops[].shop) -> its page on Torn (checked against Torn's city shop links).
+// Unknown names open the City map.
+const SHOP_URLS={"big al's gun shop":'https://www.torn.com/bigalgunshop.php',"big als gun shop":'https://www.torn.com/bigalgunshop.php',
+  "bits 'n' bobs":'https://www.torn.com/shops.php?step=bitsnbobs',"bits n bobs":'https://www.torn.com/shops.php?step=bitsnbobs',
+  "sally's sweet shop":'https://www.torn.com/shops.php?step=candy','sweet shop':'https://www.torn.com/shops.php?step=candy',
+  'jewelry store':'https://www.torn.com/shops.php?step=jewelry','pharmacy':'https://www.torn.com/shops.php?step=pharmacy',
+  'super store':'https://www.torn.com/shops.php?step=super','torn city super store':'https://www.torn.com/shops.php?step=super',
+  'tc clothing':'https://www.torn.com/shops.php?step=clothes','post office':'https://www.torn.com/shops.php?step=postoffice',
+  'print shop':'https://www.torn.com/shops.php?step=printstore','print store':'https://www.torn.com/shops.php?step=printstore',
+  'recycling center':'https://www.torn.com/shops.php?step=recyclingcenter','nikeh sports':'https://www.torn.com/shops.php?step=nikeh',
+  'nikeh performance':'https://www.torn.com/shops.php?step=nikeh','cyber force':'https://www.torn.com/shops.php?step=cyberforce',
+  'docks':'https://www.torn.com/shops.php?step=docks','the docks':'https://www.torn.com/shops.php?step=docks',
+  'pawn shop':'https://www.torn.com/shops.php?step=pawnshop'};
+const THE_SHOPS=new Set(['pharmacy','jewelry store','super store','torn city super store','post office','print shop','print store','recycling center','docks','pawn shop']);
+function sellShop(name){const k=String(name||'').replace(/[\u2018\u2019]/g,"'").trim().toLowerCase();const url=SHOP_URLS[k];
+  if(!url)return{name:name?String(name).trim():'',url:'https://www.torn.com/city.php'};
+  return{name:(THE_SHOPS.has(k)?'the ':'')+String(name).trim(),url}}
+// Item Market sales tax is 5% (since 22 Jun 2025). Net is rounded down so the estimate is never too high.
+const netAfterFee=sug=>sug==null?null:Math.floor(sug*95/100);
+
+// ---------- individual weapon / armor stats ----------
+// /user/inventory only gives each piece's uid. Its stats come from /torn/{uids}/itemdetails (up to 25 uids per call):
+// {uid, stats:{damage,accuracy,armor,quality}, bonuses:[{id,title,description,value}], rarity:'yellow'|'orange'|'red'|null}.
+// Until 1 Jan 2027 the response may be a single object or an object keyed by uid instead of an array, so accept all three.
+function normDetails(j){const d=j&&j.itemdetails;if(!d)return[];
+  if(Array.isArray(d))return d;
+  if(typeof d==='object'){if(d.uid!=null||'stats' in d)return[d];
+    return Object.entries(d).filter(([k,x])=>x&&typeof x==='object').map(([k,x])=>x.uid!=null?x:Object.assign({uid:/^\d+$/.test(k)?Number(k):null},x))}
+  return[]}
+let detailBusy=false;const detailWanted=new Set();
+function wantDetails(uids,retry){if(retry)for(const u of uids)if(u!=null)delete detailErr[u];   // opening a submenu retries pieces that failed before
+  for(const u of uids){if(u!=null&&!itemDetails[u]&&!detailErr[u])detailWanted.add(String(u))}if(!detailBusy)pumpDetails()}
+async function pumpDetails(){detailBusy=true;
+  try{while(detailWanted.size){const batch=[...detailWanted].slice(0,25);batch.forEach(u=>detailWanted.delete(u));
+    const wait=650-(Date.now()-lastCall);if(wait>0)await sleep(wait);lastCall=Date.now();
+    try{let j=await api('/torn/'+batch.join(',')+'/itemdetails');let got=normDetails(j);
+      // If a multi-piece request comes back as one single object, ask for each piece on its own.
+      if(batch.length>1&&got.length<batch.length&&j.itemdetails&&!Array.isArray(j.itemdetails)&&(j.itemdetails.uid!=null||'stats' in j.itemdetails)){
+        got=[];for(const u of batch){const w=650-(Date.now()-lastCall);if(w>0)await sleep(w);lastCall=Date.now();
+          try{got.push(...normDetails(await api('/torn/'+u+'/itemdetails')).map(d=>d.uid!=null?d:Object.assign({uid:Number(u)},d)))}catch(e){detailErr[u]=e.message}}}
+      const seen=new Set();
+      for(const d of got){if(d.uid==null)continue;seen.add(String(d.uid));
+        itemDetails[d.uid]={stats:d.stats||null,bonuses:Array.isArray(d.bonuses)?d.bonuses:[],rarity:d.rarity||null,type:d.type||'',ts:Date.now()}}
+      for(const u of batch)if(!seen.has(u))detailErr[u]='No details returned';
+      LS.set('itemdetails',itemDetails)}
+    catch(e){for(const u of batch)detailErr[u]=e.message;if([2,10,13,16,18].includes(e.code))detailWanted.clear()}
+    render()}
+  }finally{detailBusy=false}}
+const RARITY_RANK={red:3,orange:2,yellow:1};
+const statNum=n=>n==null||n===''||isNaN(n)?'—':Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+function sortedInstances(r){const list=(r.instances||[]).map((x,i)=>({uid:x.uid,i}));
+  const val=x=>{const d=x.uid!=null?itemDetails[x.uid]:null;if(!d)return[-1,-1,-1];const st=d.stats||{};
+    return[RARITY_RANK[d.rarity]||0,Number(st.quality)||0,Number(st.damage!=null?st.damage:st.armor)||0]};
+  return list.sort((a,b)=>{const x=val(a),y=val(b);for(let k=0;k<3;k++)if(x[k]!==y[k])return y[k]-x[k];return a.i-b.i})}
+function bonusHtml(bs){if(!bs||!bs.length)return '<span class="muted">—</span>';
+  return bs.map(b=>'<span class="bonus" title="'+esc((b.title||'')+(b.description?': '+b.description:''))+'">'+esc(b.title||'Bonus')+(b.value!=null?' <b>'+esc(b.value)+'%</b>':'')+'</span>').join('')}
+function rarityHtml(x){if(!x)return '<span class="muted">—</span>';const k=String(x).toLowerCase();
+  return '<span class="rar rar-'+esc(k)+'">'+esc(k.charAt(0).toUpperCase()+k.slice(1))+'</span>'}
+function subRowHtml(r){const armor=r.cat==='Defensive'||info(r.id).type==='Armor';
+  let body;
+  if(!Array.isArray(r.instances))body='<div class="muted">Loading individual pieces…</div>';
+  else if(!r.instances.length)body='<div class="muted">No individual pieces found. Click Reload inventory.</div>';
+  else{const list=sortedInstances(r);
+    const head='<tr><th>#</th><th>UID</th>'+(armor?'<th class="num">Armor</th>':'<th class="num">Damage</th><th class="num">Accuracy</th>')+'<th class="num">Quality</th><th>Rarity</th><th>Bonuses</th></tr>';
+    body='<table class="subtbl"><thead>'+head+'</thead><tbody>'+list.map((x,n)=>{const d=x.uid!=null?itemDetails[x.uid]:null;const st=(d&&d.stats)||{};
+      let cells;
+      if(x.uid==null)cells='<td class="muted">—</td><td class="muted" colspan="'+(armor?4:5)+'">Torn did not give this piece an ID, so its stats can\'t be loaded.</td>';
+      else if(!d){const msg=detailErr[x.uid]?'<span class="warn">'+esc(detailErr[x.uid])+'</span>':'<span class="muted">loading stats…</span>';
+        cells='<td>'+esc(x.uid)+'</td><td colspan="'+(armor?4:5)+'">'+msg+'</td>'}
+      else cells='<td>'+esc(x.uid)+'</td>'+(armor?'<td class="num">'+statNum(st.armor)+'</td>':'<td class="num">'+statNum(st.damage)+'</td><td class="num">'+statNum(st.accuracy)+'</td>')
+        +'<td class="num">'+(st.quality==null?'—':statNum(st.quality)+'%')+'</td><td>'+rarityHtml(d.rarity)+'</td><td>'+bonusHtml(d.bonuses)+'</td>';
+      return '<tr class="'+(n%2?'even':'odd')+'"><td class="muted">#'+(n+1)+'</td>'+cells+'</tr>'}).join('')+'</tbody></table>'}
+  return '<tr class="subrow" data-sub="'+esc(rowKey(r))+'"><td colspan="11">'+body+'</td></tr>'}
+
+// ---------- table ----------
+function rowData(r){const i=info(r.id),p=prices[r.id]||{};const low=p.low;
+  const sug=low!=null?Math.max(1,low-settings.undercut):null;const shop=i.sell!=null?i.sell:null;const net=netAfterFee(sug);
+  return{...r,type:i.type||'',img:i.img||('https://www.torn.com/images/items/'+r.id+'/small.png'),mv:i.mv,shop,shopName:i.shopName||'',net,shopWin:shop!=null&&net!=null&&shop>=net,low,count:p.count,sug,
+    total:(low!=null?low:(i.mv||0))*r.amount,age:p.ts||0,hidden:isHidden(r)}}
+function visibleRows(){const q=$('search').value.trim().toLowerCase(),c=$('catFilter').value,sh=$('showHidden').checked;
+  return items.map(rowData).filter(r=>(sh||!r.hidden)&&(!q||r.name.toLowerCase().includes(q))&&(!c||r.type===c))}
+function buildCats(){const s=$('catFilter'),cur=s.value;const cats=[...new Set(items.map(r=>info(r.id).type).filter(Boolean))].sort();
+  s.innerHTML='<option value="">All categories</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join('');s.value=cats.includes(cur)?cur:''}
+function render(){
+  const rows=visibleRows();const k=sort.k,d=sort.dir;
+  rows.sort((a,b)=>{let x=a[k],y=b[k];if(typeof x==='string'||typeof y==='string')return d*String(x||'').localeCompare(String(y||''));
+    x=x==null?-Infinity:x;y=y==null?-Infinity:y;return d*(x-y)||a.name.localeCompare(b.name)});
+  document.querySelectorAll('th[data-k]').forEach(th=>{const t=th.textContent.replace(/ [▲▼]$/,'');th.textContent=t+(th.dataset.k===k?(d>0?' ▲':' ▼'):'')});
+  $('tbody').innerHTML=rows.map((r,ri)=>{const why=r.hidden?' title="'+(r.equipped?'Equipped':r.faction?'Faction-owned':'Untradable')+'"':'';
+    const ex=isStatRow(r),key=rowKey(r),open=ex&&expanded.has(key);
+    return '<tr data-key="'+esc(key)+'" class="'+(ri%2?'even':'odd')+(r.hidden?' hidden-row':'')+(r.shopWin?' shoprow':'')+(ex?' expandable':'')+(open?' open':'')+'"'+why+(ex?' title="Click to '+(open?'hide':'show')+' each piece and its stats"':'')+'><td><img loading="lazy" src="'+esc(r.img)+'" alt=""></td><td>'+(ex?'<span class="chev">'+(open?'▾':'▸')+'</span>':'')+esc(r.name)+(r.equipped?' <span class="muted">(equipped)</span>':'')+(r.faction?' <span class="muted">(faction)</span>':'')+'</td>'
+    +'<td>'+esc(r.type)+'</td><td class="num">'+r.amount.toLocaleString()+'</td><td class="num">'+fmt(r.mv)+'</td>'
+    +(r.shop==null?'<td class="num muted" title="No Torn City shop buys this item.">—</td>':(()=>{const sl=sellShop(r.shopName);
+      const cmp=r.net==null?'':' Shop pays '+fmt(r.shop)+' vs. ~'+fmt(r.net)+' net on the Item Market ('+fmt(r.sug)+' = lowest minus undercut, after the 5% fee).'+(r.shopWin?' The shop pays at least as much.':'');
+      return '<td class="num'+(r.shopWin?' shopwin':'')+'"><a class="shoplink" href="'+sl.url+'" target="_blank" rel="noopener" title="'+esc((cmp?cmp.trim()+' ':'Shop pays '+fmt(r.shop)+'. ')+(sl.name?'Sell at '+sl.name+' (opens Torn in a new tab).':'Opens the Torn City map: pick a shop and use its Sell tab.'))+'">'+(r.shopWin?'<span class="shopbadge">Shop</span> ':'')+fmt(r.shop)+'</a></td>'})())
+    +'<td class="num">'+fmt(r.low)+'</td><td class="num">'+(r.count==null?'—':r.count)+'</td>'
+    +'<td class="num">'+fmt(r.total)+'</td><td class="age">'+ageText(r.age)+'</td>'
+    +'<td><button class="sm" data-copy="'+(r.sug==null?'':r.sug)+'"'+(r.sug==null?' disabled':'')+'>Copy</button> <button class="sm" data-ref="'+r.id+'">↻</button> '
+    +'<a href="https://www.torn.com/page.php?sid=ItemMarket#/market/view=search&itemID='+r.id+'" target="_blank" rel="noopener">View market</a></td></tr>'+(open?subRowHtml(r):'')}).join('');
+  $('empty').style.display=rows.length?'none':'block';
+  const tv=rows.reduce((s,r)=>s+(r.total||0),0);const nDiff=new Set(rows.map(r=>r.id)).size,nTotal=rows.reduce((s,r)=>s+(Number(r.amount)||0),0),cnt=(n,w)=>n.toLocaleString('en-US')+' '+w+(n===1?'':'s');
+  $('summary').textContent=cnt(nDiff,'different item')+' · '+cnt(nTotal,'total item')+' · total value ≈ '+fmt(tv);
+}
+document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;
+  sort=sort.k===k?{k,dir:-sort.dir}:{k,dir:(k==='name'||k==='type')?1:-1};LS.set('sort',sort);render()});
+$('tbody').onclick=async e=>{const b=e.target.closest('button');if(!b){toggleFromClick(e);return}
+  if(b.dataset.ref){enqueue([+b.dataset.ref],true);return}
+  if(b.dataset.copy){const v=b.dataset.copy;try{await navigator.clipboard.writeText(v)}catch(x){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+    const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1000)}};
+// Click a weapon/armor row to open or close its submenu of individual pieces. Buttons, links and inputs keep their own job.
+function toggleFromClick(e){if(e.target.closest('a,input,select,textarea,label,tr.subrow'))return;
+  const tr=e.target.closest('tr.expandable');if(!tr)return;const key=tr.dataset.key;
+  if(expanded.has(key)){expanded.delete(key);render();return}
+  expanded.add(key);render();
+  const r=items.find(x=>rowKey(x)===key);if(!r)return;
+  if(!Array.isArray(r.instances)){refreshStatCats().then(()=>{const r2=items.find(x=>isStatRow(x)&&expanded.has(rowKey(x))&&Array.isArray(x.instances));
+      items.filter(x=>expanded.has(rowKey(x))&&Array.isArray(x.instances)).forEach(x=>wantDetails(x.instances.map(i=>i.uid),true))});return}
+  wantDetails(r.instances.map(i=>i.uid),true)}
+['search','catFilter','showHidden'].forEach(id=>$(id).addEventListener('input',render));
+setInterval(()=>{if(items.length&&!running)render()},30000);
+
+// ---------- my listings ----------
+$('loadListings').onclick=async()=>{showErr('');$('loadListings').disabled=true;
+  try{const out=[];let offset=0;for(let i=0;i<10;i++){const j=await api('/user/itemmarket',{offset});const l=j.itemmarket||[];out.push(...l);
+      if(l.length<100||!(j._metadata&&j._metadata.links&&j._metadata.links.next))break;offset+=l.length;await sleep(650)}
+    listings=out;renderListings();enqueue([...new Set(out.map(l=>l.item&&l.item.id).filter(Boolean))],false)}
+  catch(e){showErr(e.message)}finally{$('loadListings').disabled=false}};
+function renderListings(){
+  $('ltbody').innerHTML=listings.length?listings.map((l,li)=>{const id=l.item&&l.item.id;const p=prices[id]||{};
+    let st='<span class="muted">checking…</span>';if(p.low!=null){st=l.price>p.low?'<span class="warn">Above lowest by '+fmt(l.price-p.low)+'</span>':'<span class="good">Lowest</span>'}
+    return '<tr class="'+(li%2?'even':'odd')+'"><td>'+esc((l.item&&l.item.name)||id)+'</td><td class="num">'+l.amount+'</td><td class="num">'+fmt(l.price)+'</td><td class="num">'+fmt(p.low)+'</td><td>'+st+'</td></tr>'}).join('')
+  :'<tr class="odd"><td colspan="5" class="muted">No listings loaded.</td></tr>'}
+const _render=render;render=function(){_render();if(listings.length)renderListings()};
+
+// ---------- init ----------
+$('refreshCatBtn').onclick=async()=>{showErr('');$('refreshCatBtn').disabled=true;
+  try{await loadCatalog(true);buildCats();render()}catch(e){showErr(e.message)}finally{$('refreshCatBtn').disabled=false}};
+updateKeyUI();updateCatStatus();renderListings();
+async function startupStats(){   // old saved inventory without individual pieces: reload just the weapon/armor categories
+  if(items.length&&items.some(r=>isStatRow(r)&&!Array.isArray(r.instances)))await refreshStatCats()}
+if(apiKey){buildCats();render();
+  if(!items.length)loadInventory();
+  else (catalog&&catalog.v===4?Promise.resolve():loadCatalog(true))   // old cache without shops-based prices: refresh it
+    .then(()=>{buildCats();render();return startupStats()}).catch(e=>showErr(e.message))}
+</script></body></html>
