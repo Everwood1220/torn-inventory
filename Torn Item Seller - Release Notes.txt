@@ -1,0 +1,70 @@
+Torn Item Seller - Release Notes
+================================
+
+v0.1.4 (2026-12-22)
+- The summary at the right of the search/filter bar now shows both counts:
+  "123 different items · 4,567 total items · total value ≈ $X".
+  "Different items" counts each item once (an equipped copy shown as its own row is not
+  counted twice). "Total items" adds up the quantities. Both follow the search,
+  category filter and "Show hidden" setting, like the value total.
+- The summary is now brighter and bold so it is easier to read.
+
+v0.1.3 - NOT RELEASED YET
+- Weapons (Primary, Secondary, Melee) and armor (Defensive) rows now show a small arrow
+  (▸) next to the name. Click anywhere on the row to open a submenu under it that lists
+  each piece separately; click again to close it. Several rows can be open at once.
+  Works even when you only own one of that item.
+- Weapon submenu: #, UID, Damage, Accuracy, Quality (%), Rarity (yellow / orange / red
+  badge) and Bonuses (for example "Puncture 24%", hover for the description).
+  Armor submenu: #, UID, Armor, Quality, Rarity and Bonuses. A dash means not present.
+  Pieces are sorted best first: rarity, then quality, then damage/armor.
+- Torn's inventory list only gives each piece's ID, so the stats are loaded from Torn's
+  item details when you first open a submenu (up to 25 pieces per call) and then saved
+  in this browser, so reopening is instant.
+- Copy, ↻, the Shop sell link and View market inside a weapon/armor row keep working
+  and do not open or close the submenu.
+- A saved inventory from an older version is updated automatically on load by reloading
+  just the Primary, Secondary, Melee and Defensive categories.
+- Row striping no longer depends on row position, so it stays even with submenus open.
+
+v0.1.2 - NOT RELEASED YET
+- Forces a fresh item catalog reload (catalog v4) with visible progress ("Refreshing item catalog…").
+- Added a "Refresh item catalog" button and catalog status line in Settings (shows catalog version,
+  item count, and how many items have named Torn City shops).
+- Handles alternate shop-name fields if Torn's live shops list differs from the OpenAPI schema.
+
+v0.1.1 - NOT RELEASED YET
+- Shop sell now uses Torn's new shop list (value.shops on torn/items) instead of the old
+  sell_price field, which Torn removes on January 1, 2027 and which listed prices for items
+  no shop buys. Only Torn City shops that pay more than $0 count, and the best-paying one
+  is used. Items no Torn shop buys, such as Box of Medical Supplies, now show a dash.
+  The saved item list is refreshed automatically (catalog v3).
+- The Shop sell link now opens the exact shop Torn names (for example Print Shop, Pawn Shop,
+  Docks, Super Store), and the tooltip names that shop (even if the link falls back to the City map).
+- The green Shop badge now compares the shop price with the Item Market after its 5% sales
+  fee: shop wins when it pays at least the lowest price minus your undercut, less 5%
+  (rounded down). The Shop sell tooltip shows the math, for example
+  "Shop pays $7,500 vs. ~$7,409 net on the Item Market ($7,799 = lowest minus undercut, after the 5% fee)."
+- Settings now close when you click anywhere outside them.
+
+v0.1 - NOT RELEASED YET
+- First build: lists your inventory with Torn market value, lowest item market price,
+  listing count, suggested price (lowest minus undercut), total value and price age.
+- Copy suggested price, View market link per item, Add listing / Bazaar add shortcuts.
+- Price queue (650 ms spacing) with progress, per-row refresh, Refresh all, Stop.
+- Hides equipped, faction-owned and untradable items (toggle to show).
+- Search, category filter, sortable columns.
+- My item market listings, flagged when above the current lowest price.
+- Limited Access key stored only in this browser; change/delete key; Erase everything.
+- Fix: inventory load failed with "Torn API error 21: Incorrect category". The inventory is
+  now loaded one category at a time (about 25 calls, 650 ms apart) and the results are merged.
+- The API key is now sent as ?key= on each call (the standard Torn method).
+- Removed the Suggested column (Copy still copies the lowest price minus the undercut).
+- New favicon: green dollar sign.
+- New "Shop sell" column: what the NPC shops pay for one (sell_price from torn/items).
+  When the shop pays at least the lowest market price minus your undercut, the row
+  turns green with a "Shop" badge. A dash means the shops don't buy it. Sortable.
+  An older cached item list without shop prices is refreshed automatically.
+- The shop price and "Shop" badge are now links that open the shop that buys the item
+  (new tab): weapons and armor -> Big Al's Gun Shop, Medical -> Pharmacy, Jewelry ->
+  Jewelry Store, Alcohol/Flower/Other -> Bits 'n' Bobs. Other types open the City map.
