@@ -1,8 +1,8 @@
-# Torn Item Seller
+# Torn Inventory
 
 A single-file inventory and item market pricing tool for [Torn City](https://www.torn.com). Compare your items against live Item Market listings and Torn City shop payouts, all in one page.
 
-**Open it:** https://everwood1220.github.io/torn-item-seller/
+**Open it:** https://everwood1220.github.io/torn-inventory/
 
 ## What it does
 - Lists your inventory with Torn market value, live lowest Item Market price, listing count, total value, and price age.

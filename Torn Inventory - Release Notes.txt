@@ -1,5 +1,11 @@
-Torn Item Seller - Release Notes
+Torn Inventory - Release Notes
 ================================
+
+v0.1.5 (2026-12-23)
+- Renamed from Torn Item Seller to Torn Inventory. Only the name changed; everything works the same.
+- Your saved API key, settings and cached data carry over, so nothing needs
+  to be set up again.
+
 
 v0.1.4 (2026-12-22)
 - The summary at the right of the search/filter bar now shows both counts:
